@@ -4,7 +4,7 @@ import time
 
 from config import TCX_FOLDER
 from strava_sync import run_strava_sync
-from stravalib.exc import RateLimitTimeout, ActivityUploadFailed, RateLimitExceeded
+from stravalib.exc import RateLimitTimeout, ActivityUploadFailed
 from tcxparser import TCXParser
 
 from utils import make_strava_client, get_strava_last_time, upload_file_to_strava
@@ -51,7 +51,6 @@ if __name__ == "__main__":
         options.client_id, options.client_secret, options.strava_refresh_token
     )
     last_time = 0
-    print(options.all)
     if not options.all:
         last_time = get_strava_last_time(client, is_milliseconds=False)
     to_upload_time_list, to_upload_dict = get_to_generate_files(last_time)
